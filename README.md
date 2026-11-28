@@ -8,7 +8,17 @@ The application retrieves relevant documents from a MongoDB database and display
 
 It provides a simple React interface connected to a Node.js and Express backend.
 
-## 2. Technologies Used
+## 2. Features
+
+- Add and store project-related documents.
+- Store document details such as name, category, description, and content.
+- Search documents using keywords.
+- Search documents using natural-language questions.
+- Display relevant search results with document details.
+- Show relevance scores for search results.
+- Store documents in MongoDB.
+
+## 3. Technologies Used
 
 **Frontend**
 
@@ -35,8 +45,8 @@ It provides a simple React interface connected to a Node.js and Express backend.
 - Postman
 - Git & GitHub
 
-## 3. Project Structure
-
+## 4. Project Structure
+```text
 document_search/
 │
 ├── client/
@@ -66,8 +76,9 @@ document_search/
 │
 ├── .gitignore
 └── README.md
+```
 
-## 4. Database Structure
+## 5. Database Structure
 
 **Database Name:** `document_search`
 
@@ -84,7 +95,7 @@ updatedAt     : Last updated date
 
 Mongoose timestamps automatically maintain the creation and update dates.
 
-## 5. Sample Documents
+## 6. Sample Documents
 
 The application contains 8 sample documents across different categories:
 
@@ -97,7 +108,21 @@ The application contains 8 sample documents across different categories:
 7. Hyderabad City Guide – Hyderabad
 8. Healthcare and Medical Services Guide – Medicals
 
-## 6. API Endpoints
+### Loading Sample Data
+
+To insert the sample documents into MongoDB, open a terminal in the project folder and run:
+
+```bash
+cd server
+node seed.js
+```
+
+This command clears the existing documents in the collection and inserts the 8 sample documents.
+
+**Note:** Running this command again will delete existing documents before inserting the sample data.
+
+
+## 7. API Endpoints
 
 ### 1. Add Document
 
@@ -116,7 +141,7 @@ The application contains 8 sample documents across different categories:
   "document_name": "Biscuit Information Guide",
   "category": "Food",
   "description": "Information about biscuits and their types",
-  "content": "Biscuits are baked snacks made from flour, sugar and other ingredients.."
+  "content": "Biscuits are baked snacks made from flour, sugar and other ingredients."
 }
 ```
 
@@ -178,7 +203,7 @@ The API processes the question by:
 - Calculating relevance scores.
 - Sorting matching documents by relevance.
 
-## 7. Search Approach
+## 8. Search Approach
 
 The application uses keyword-based retrieval.
 
@@ -196,7 +221,7 @@ The system calculates a relevance score based on the number of matching keywords
 
 The frontend combines results from both search APIs, removes duplicate documents, and displays the results with indexes.
 
-## 8. How to Run the Project
+## 9. How to Run the Project
 
 ### Prerequisites
 
@@ -277,7 +302,7 @@ Enter a keyword or ask a question in the search box and click the Search button.
 
 The application displays matching documents with their categories, descriptions, relevance scores, and indexes.
 
-## 9. Assumptions and Limitations
+## 10. Assumptions and Limitations
 
 - The application uses sample documents for demonstration.
 - Search is based on keyword matching rather than AI-based semantic understanding.
@@ -285,18 +310,13 @@ The application displays matching documents with their categories, descriptions,
 - Relevance scores are based on keyword matches.
 - The application runs locally and does not include user authentication.
 
-## 10. Future Improvements
+## 11. Future Improvements
 
-## Features
+- Improve search accuracy using advanced search techniques.
+- Add semantic search using AI embeddings.
+- Add user authentication.
+- Improve the user interface.
 
-- Add and store project-related documents.
-- Store document details such as name, category, description, and content.
-- Search documents using keywords.
-- Search documents using natural-language questions.
-- Display relevant search results with document details.
-- Show relevance scores for search results.
-- Store documents in MongoDB.
-
-## 11. Conclusion
+## 12. Conclusion
 
 The Document Search System provides a simple way to retrieve relevant documents using keyword searches and natural-language questions.
