@@ -22,42 +22,49 @@ It provides a simple React interface connected to a Node.js and Express backend.
 
 - Node.js
 - Express.js
-- Mongoose
-- CORS
 
 **Database**
 
 - MongoDB
+- Mongoose
 
 **Development Tools**
 
 - Visual Studio Code
 - MongoDB Compass
 - Postman
-- Git
+- Git & GitHub
 
 ## 3. Project Structure
 
 document_search/
 │
 ├── client/
-│   ├── public/
 │   ├── src/
 │   │   ├── App.jsx
 │   │   ├── App.css
 │   │   ├── main.jsx
 │   │   └── index.css
+│   ├── eslint.config.js
+│   ├── index.html
 │   ├── package.json
-│   └── vite.config.js
+│   └── package-lock.json
 │
 ├── server/
 │   ├── config/
 │   │   └── db.js
 │   ├── models/
-│   │   └── Document.js
+│   │   └── document.js
+│   ├── .env.example
 │   ├── app.js
-│   └── package.json
+│   ├── seed.js
+│   ├── package.json
+│   └── package-lock.json
 │
+├── .postman/
+│   └── resources.yaml
+│
+├── .gitignore
 └── README.md
 
 ## 4. Database Structure
@@ -106,10 +113,10 @@ The application contains 8 sample documents across different categories:
 
 ```json
 {
-  "document_name": "Java Programming Guide",
-  "category": "Programming",
-  "description": "Basic introduction to Java programming",
-  "content": "Java is an object-oriented programming language."
+  "document_name": "Biscuit Information Guide",
+  "category": "Food",
+  "description": "Information about biscuits and their types",
+  "content": "Biscuits are baked snacks made from flour, sugar and other ingredients.."
 }
 ```
 
@@ -280,14 +287,16 @@ The application displays matching documents with their categories, descriptions,
 
 ## 10. Future Improvements
 
-- Implement semantic search using embeddings.
-- Improve relevance scoring and ranking.
-- Add document upload functionality.
-- Add pagination for large search results.
-- Improve the user interface and search filters.
+## Features
+
+- Add and store project-related documents.
+- Store document details such as name, category, description, and content.
+- Search documents using keywords.
+- Search documents using natural-language questions.
+- Display relevant search results with document details.
+- Show relevance scores for search results.
+- Store documents in MongoDB.
 
 ## 11. Conclusion
 
 The Document Search System provides a simple way to retrieve relevant documents using keyword searches and natural-language questions.
-
-It demonstrates the integration of React, Node.js, Express.js, and MongoDB to build a full-stack document retrieval application.
