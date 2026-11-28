@@ -1,0 +1,293 @@
+﻿# Document Search System
+
+## 1. Project Overview
+
+The Document Search System is a web-based application that allows users to search for documents using keywords or natural-language questions.
+
+The application retrieves relevant documents from a MongoDB database and displays their document name, category, description, and relevance score.
+
+It provides a simple React interface connected to a Node.js and Express backend.
+
+## 2. Technologies Used
+
+**Frontend**
+
+- React.js
+- Vite
+- HTML
+- CSS
+- JavaScript
+
+**Backend**
+
+- Node.js
+- Express.js
+- Mongoose
+- CORS
+
+**Database**
+
+- MongoDB
+
+**Development Tools**
+
+- Visual Studio Code
+- MongoDB Compass
+- Postman
+- Git
+
+## 3. Project Structure
+
+document_search/
+│
+├── client/
+│   ├── public/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── main.jsx
+│   │   └── index.css
+│   ├── package.json
+│   └── vite.config.js
+│
+├── server/
+│   ├── config/
+│   │   └── db.js
+│   ├── models/
+│   │   └── Document.js
+│   ├── app.js
+│   └── package.json
+│
+└── README.md
+
+## 4. Database Structure
+
+**Database Name:** `document_search`
+
+**Collection Name:** `documents`
+
+Each document contains the following fields:
+
+document_name : Name of the document       
+category      : Document category          
+description   : Short document description 
+content       : Complete document content  
+createdAt     : Document creation date     
+updatedAt     : Last updated date          
+
+Mongoose timestamps automatically maintain the creation and update dates.
+
+## 5. Sample Documents
+
+The application contains 8 sample documents across different categories:
+
+1. Indian Cinema Guide – Movies
+2. Reading and Books Collection – Books
+3. Indian Food and Cuisine – Food
+4. Smartphone Buying Guide – Mobiles
+5. Fashion and Clothing Guide – Clothes
+6. Motorcycle Information Guide – Bikes
+7. Hyderabad City Guide – Hyderabad
+8. Healthcare and Medical Services Guide – Medicals
+
+## 6. API Endpoints
+
+### 1. Add Document
+
+**Method:** POST
+
+**Endpoint:**
+
+```text
+/api/documents
+```
+
+**Request Body:**
+
+```json
+{
+  "document_name": "Java Programming Guide",
+  "category": "Programming",
+  "description": "Basic introduction to Java programming",
+  "content": "Java is an object-oriented programming language."
+}
+```
+
+Adds a new document to the MongoDB database.
+
+### 2. Get All Documents
+
+**Method:** GET
+
+**Endpoint:**
+
+```text
+/api/documents
+```
+
+Retrieves all documents stored in the database.
+
+### 3. Keyword Search
+
+**Method:** GET
+
+**Endpoint:**
+
+```text
+/api/documents/search?q=database
+```
+
+Searches documents using a keyword.
+
+The search checks the document name, category, description, and content using case-insensitive regular expressions.
+
+It returns matching documents with their relevance scores.
+
+### 4. Natural Language Query
+
+**Method:** POST
+
+**Endpoint:**
+
+```text
+/api/documents/query
+```
+
+**Request Body:**
+
+```json
+{
+  "query": "Where can I find information about Hyderabad?"
+}
+```
+
+The API processes the question by:
+
+- Converting the question into lowercase.
+- Removing punctuation.
+- Splitting the question into individual words.
+- Removing common stop words.
+- Searching the remaining keywords across document fields.
+- Calculating relevance scores.
+- Sorting matching documents by relevance.
+
+## 7. Search Approach
+
+The application uses keyword-based retrieval.
+
+**Keyword Search:**
+
+The system searches for the entered keyword across document names, categories, descriptions, and content using MongoDB regular expressions.
+
+**Natural Language Search:**
+
+The system extracts meaningful keywords from the user's question by removing common words and punctuation. It then searches the database using the extracted keywords.
+
+**Relevance Scoring:**
+
+The system calculates a relevance score based on the number of matching keywords. Documents with higher scores are considered more relevant.
+
+The frontend combines results from both search APIs, removes duplicate documents, and displays the results with indexes.
+
+## 8. How to Run the Project
+
+### Prerequisites
+
+Install the following:
+
+- Node.js and npm
+- MongoDB Community Server
+- MongoDB Compass
+- Visual Studio Code
+
+### Step 1: Start MongoDB
+
+Ensure your local MongoDB server is running.
+
+The application connects to:
+
+```text
+mongodb://127.0.0.1:27017/document_search
+```
+
+### Step 2: Start the Backend
+
+Open a terminal and navigate to the server folder:
+
+```bash
+cd server
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the backend:
+
+```bash
+npx nodemon app.js
+```
+
+The backend runs at:
+
+```text
+http://localhost:5000
+```
+
+### Step 3: Start the Frontend
+
+Open another terminal and navigate to the client folder:
+
+```bash
+cd client
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the React development server:
+
+```bash
+npm run dev
+```
+
+The frontend runs at:
+
+```text
+http://localhost:5173
+```
+
+### Step 4: Use the Application
+
+Open `http://localhost:5173` in your browser.
+
+Enter a keyword or ask a question in the search box and click the Search button.
+
+The application displays matching documents with their categories, descriptions, relevance scores, and indexes.
+
+## 9. Assumptions and Limitations
+
+- The application uses sample documents for demonstration.
+- Search is based on keyword matching rather than AI-based semantic understanding.
+- Common stop words are removed during natural-language query processing.
+- Relevance scores are based on keyword matches.
+- The application runs locally and does not include user authentication.
+
+## 10. Future Improvements
+
+- Implement semantic search using embeddings.
+- Improve relevance scoring and ranking.
+- Add document upload functionality.
+- Add pagination for large search results.
+- Improve the user interface and search filters.
+
+## 11. Conclusion
+
+The Document Search System provides a simple way to retrieve relevant documents using keyword searches and natural-language questions.
+
+It demonstrates the integration of React, Node.js, Express.js, and MongoDB to build a full-stack document retrieval application.
